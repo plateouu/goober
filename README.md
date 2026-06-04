@@ -2,7 +2,7 @@
 
 Safe runtime optimization scripts for an already-built Minecraft server host.
 
-These scripts do not install a kernel, do not edit GRUB, do not create boot services, and do not reinstall the server.
+These scripts do not install a kernel, do not edit GRUB, and do not reinstall the server.
 
 ## Included
 
@@ -11,6 +11,7 @@ These scripts do not install a kernel, do not edit GRUB, do not create boot serv
 - `tcptune.sh`
 - `setup-hugepages-2m.sh`
 - `run_p2.sh`
+- `install_autoboot.sh`
 
 ## Do not include / do not run
 
@@ -50,3 +51,24 @@ Start the SCX scheduler launcher:
 ```bash
 sudo bash run_p2.sh
 ```
+
+## Auto-run on reboot
+
+Install the boot-time service:
+
+```bash
+sudo bash install_autoboot.sh
+sudo systemctl start goober-boot.service
+```
+
+Check status:
+
+```bash
+sudo systemctl status goober-boot.service
+```
+
+This service reruns:
+
+- `donutsmp.sh`
+- `tcptune.sh`
+- `run_p2.sh` only if `scx_p2dq` exists on that server
